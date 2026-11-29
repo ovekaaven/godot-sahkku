@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c8y4uoiktd0s8"]
+
+[ext_resource type="AudioStream" uid="uid://cg0lgs5konvpd" path="res://Assets/Audio/MosquitoShower.ogg" id="1_k56fw"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=338626232]
+stream = ExtResource("1_k56fw")
+autoplay = true

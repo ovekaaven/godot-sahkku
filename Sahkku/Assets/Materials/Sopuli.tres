@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctn0pky38sxw7"]
+
+[ext_resource type="Texture2D" uid="uid://bgaini7p8c4ck" path="res://Assets/Materials/M_Sopuli_base_2k.png" id="1_56fwn"]
+
+[resource]
+albedo_texture = ExtResource("1_56fwn")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cl2ed7cblv6pc"]
+
+[ext_resource type="PackedScene" uid="uid://c7v3u8jchfohv" path="res://Assets/Models/Board.fbx" id="1_0vmf4"]
+[ext_resource type="Material" uid="uid://nvgsyutwex7g" path="res://Assets/Materials/Board.tres" id="2_ydhrl"]
+
+[node name="Board" unique_id=1953682563 instance=ExtResource("1_0vmf4")]
+
+[node name="Board" parent="." index="0" unique_id=2031566432]
+surface_material_override/0 = ExtResource("2_ydhrl")

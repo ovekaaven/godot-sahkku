@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bkspsoecxn3nr"]
+
+[ext_resource type="PackedScene" uid="uid://ch3fnpo20lyd1" path="res://Assets/Models/sopuli.fbx" id="1_yucve"]
+[ext_resource type="Material" uid="uid://ctn0pky38sxw7" path="res://Assets/Materials/Sopuli.tres" id="2_vb5td"]
+[ext_resource type="Material" uid="uid://32ean8dd2clo" path="res://Assets/Materials/Sopuli_eye.tres" id="3_itdvg"]
+
+[node name="sopuli" unique_id=345755610 instance=ExtResource("1_yucve")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1127450642) index="0" unique_id=634416472]
+bones/0/rotation = Quaternion(0.70064795, 0.095374234, 0.7006424, -0.095375)
+bones/7/rotation = Quaternion(-3.0227325e-06, 4.4458935e-07, -0.21797737, 0.9759538)
+bones/11/rotation = Quaternion(0.144652, -0.49104032, 0.7772796, -0.36577538)
+
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=1345197582]
+transform = Transform3D(0.9999999, 0, -7.1054274e-15, 0, 0.9999999, 2.842171e-14, 0, 0, 1, -5.104323e-05, -0.00012713391, -5.8453057e-05)
+surface_material_override/0 = ExtResource("2_vb5td")
+surface_material_override/1 = ExtResource("3_itdvg")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1649890400]
+autoplay = &"Armature|ArmatureAction"
+playback_auto_capture = false
+speed_scale = 0.25

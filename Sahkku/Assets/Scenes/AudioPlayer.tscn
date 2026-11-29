@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6815yiw0a56c"]
+
+[ext_resource type="Script" uid="uid://dfvpcdsvsqoap" path="res://Assets/Scripts/audio_player.ts" id="1_uj5c1"]
+
+[node name="AudioPlayer" type="AudioStreamPlayer" unique_id=1954901457]
+script = ExtResource("1_uj5c1")

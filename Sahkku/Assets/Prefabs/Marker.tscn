@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://pgbxhirs01af"]
+
+[ext_resource type="PackedScene" uid="uid://bkkb32vcb0sdv" path="res://Assets/Models/Selection_sun.fbx" id="1_txd26"]
+[ext_resource type="Script" uid="uid://588iblkt0jxe" path="res://Assets/Scripts/marker.ts" id="2_6yuow"]
+[ext_resource type="Material" uid="uid://byhmfshexxsf3" path="res://Assets/Materials/PlaceMaterial.tres" id="2_eummp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m8wtd"]
+height = 0.04628225
+radius = 0.581545
+
+[node name="Selection_sun" unique_id=1104169204 instance=ExtResource("1_txd26")]
+script = ExtResource("2_6yuow")
+
+[node name="GPencil" parent="." index="0" unique_id=335831563]
+transform = Transform3D(2.38, 0, 0, 0, 2.38, 0, 0, 0, 2.38, 0, 0, 0)
+surface_material_override/0 = ExtResource("2_eummp")
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1062109906]
+transform = Transform3D(2.38, 0, 0, 0, 2.38, 0, 0, 0, 2.38, 0.13350782, 0.0076174103, 0.082355425)
+shape = SubResource("CylinderShape3D_m8wtd")

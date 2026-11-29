@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b3eaxn3x5qx2x"]
+
+[ext_resource type="Texture2D" uid="uid://ce72q3i1mi3w8" path="res://Assets/Materials/M_RockBG.jpg" id="1_8ss8u"]
+[ext_resource type="Texture2D" uid="uid://bmagilaa8e6vf" path="res://Assets/Materials/M_rock_normal.png" id="2_4xtm2"]
+
+[resource]
+albedo_texture = ExtResource("1_8ss8u")
+normal_enabled = true
+normal_texture = ExtResource("2_4xtm2")

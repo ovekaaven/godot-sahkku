@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b4g8r0svmr24g"]
+
+[ext_resource type="Texture2D" uid="uid://dwlkd1q4wrwki" path="res://Assets/Materials/Highlight.png" id="1_rub5o"]
+
+[resource]
+transparency = 1
+shading_mode = 0
+diffuse_mode = 1
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(0, 0.47058824, 1, 1)
+albedo_texture = ExtResource("1_rub5o")
+disable_receive_shadows = true

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://br2m6mcbr1amq"]
+
+[ext_resource type="PackedScene" uid="uid://df8gaafnxmmu7" path="res://Assets/Models/D4.glb" id="1_utxgq"]
+[ext_resource type="Script" uid="uid://dn2wafbphhdrj" path="res://Assets/Scripts/D4.ts" id="2_ibus2"]
+[ext_resource type="Material" uid="uid://dlhko1rd0t5mb" path="res://Assets/Materials/D4.tres" id="2_uo3ia"]
+
+[node name="D4" unique_id=181210156 instance=ExtResource("1_utxgq")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
+script = ExtResource("2_ibus2")
+
+[node name="Armature" parent="." index="0" unique_id=1493934037]
+transform = Transform3D(1, 0, 0, 0, 1, 1.6292067e-07, 0, -1.6292067e-07, 1, -1.7286079, 2.4440043, 0)
+
+[node name="die" parent="Armature" index="0" unique_id=317351942]
+surface_material_override/0 = ExtResource("2_uo3ia")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=226969581]
+playback_auto_capture = false
+playback_default_blend_time = 0.15

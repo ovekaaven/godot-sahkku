@@ -1,0 +1,15 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://8e2c7gq41v2e"]
+
+[ext_resource type="Texture2D" uid="uid://dg2k505npv018" path="res://Assets/Materials/UI/Btn_bg.tres" id="1_h63wu"]
+
+[resource]
+content_margin_left = 35.0
+content_margin_top = 10.0
+content_margin_right = 35.0
+content_margin_bottom = 15.0
+texture = ExtResource("1_h63wu")
+texture_margin_left = 47.0
+texture_margin_top = 36.0
+texture_margin_right = 44.0
+texture_margin_bottom = 33.0
+modulate_color = Color(0.78431374, 0.78431374, 0.78431374, 1)

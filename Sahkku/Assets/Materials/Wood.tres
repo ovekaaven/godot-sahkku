@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4fyvshwmy8bp"]
+
+[ext_resource type="Texture2D" uid="uid://c6gfojbwdcsj6" path="res://Assets/Materials/M_Wood.png" id="1_nr08b"]
+[ext_resource type="Texture2D" uid="uid://uuusqaukk4dc" path="res://Assets/Materials/M_Wood_normal.png" id="3_ki1xm"]
+
+[resource]
+albedo_texture = ExtResource("1_nr08b")
+normal_enabled = true
+normal_texture = ExtResource("3_ki1xm")
+ao_enabled = true

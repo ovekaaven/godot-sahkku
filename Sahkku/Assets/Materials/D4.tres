@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dlhko1rd0t5mb"]
+
+[ext_resource type="Texture2D" uid="uid://dipb55c84h8c3" path="res://Assets/Materials/M_Wood_die.png" id="1_0vh18"]
+[ext_resource type="Texture2D" uid="uid://5sdn8lbnrwn" path="res://Assets/Materials/M_Die_AO.png" id="2_t7wej"]
+[ext_resource type="Texture2D" uid="uid://b7ho2pimxmhds" path="res://Assets/Materials/M_Wood_die_normal.png" id="3_6f7nm"]
+
+[resource]
+albedo_texture = ExtResource("1_0vh18")
+normal_enabled = true
+normal_texture = ExtResource("3_6f7nm")
+ao_enabled = true
+ao_texture = ExtResource("2_t7wej")

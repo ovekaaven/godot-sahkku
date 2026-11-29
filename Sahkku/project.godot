@@ -1,0 +1,46 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Sahkku"
+run/main_scene="uid://7fa30dudguxl"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="uid://bu0bqttqbivii"
+
+[autoload]
+
+Settings="*uid://b2goix40dwqld"
+MusicPlayer="*uid://c8y4uoiktd0s8"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="uid://jtdpnpwm2nis"
+theme/custom_font="uid://8gatoby6bhop"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://Assets/Localization/localization.en.translation", "res://Assets/Localization/localization.nb.translation", "res://Assets/Localization/localization.se.translation", "res://Assets/Localization/localization.fi.translation")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

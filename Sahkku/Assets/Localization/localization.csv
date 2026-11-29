@@ -1,0 +1,26 @@
+keys,en,fi,se,nb
+LANGUAGE,English,Suomi,Davvisámegiella,Norsk
+MENU_SOLO,Play solo,Pelaa yksin,Speallat okto,Spill alene
+MENU_VERSUS,Versus,Vastakkain,Vuostá,Mot
+MENU_RULES,Rules,Säännöt,Njuolggadusat,Regler
+MENU_QUIT,Quit,Lopeta,Heaitit,Avslutt
+TOGGLE_FULLSCREEN,Toggle fullscreen,Vaihda ikkunan kokoa,Olles šearbma,Full skjerm
+TOGGLE_SOUNDS,Sounds,Äänet,Jienat,Lyder
+TOGGLE_MUSIC,Music,Musiikki,Musihkka,Musikk
+OPTIONS_EVENODDS,Even odds,Tasoitus,Seammalágan liiba,Like odds
+OPTIONS_P1,Women,Naiset,Galgu,Kvinner
+OPTIONS_P2,Men,Miehet,Ommai,Menn
+OPTIONS_KING,King,Kuningas,Gonagas,Konge
+OPTIONS_WOOD,Wood,Puu,Muorra,Tre
+OPTIONS_STONE,Stone,Kivi,Geađgi,Stein
+BUTTON_PLAY,Play,Pelaa,Speala,Spill
+BUTTON_BACK,Back,Takaisin,Ruovttoluotta,Tilbake
+BUTTON_ROLL,Roll,Heitä,Bircut,Kast
+P1_ROLL,Women’s Turn: Roll the dice,Naisten vuoro: Heitä nopat,Gálguid vuorru: Bircut,Kvinnenes tur: Kast terningene
+P1_MOVE,Women’s Turn: Move pieces,Naisten vuoro: Liikuta paloja,Gálguid vuorru: Vuolgit,Kvinnenes tur: Flytt brikker
+P2_ROLL,Men’s Turn: Roll the dice,Miesten vuoro: Heitä nopat,Olbmáid vuorru: Bircut,Mennenes tur: Kast terningene
+P2_MOVE,Men’s Turn: Move pieces,Miesten vuoro: Liikuta paloja,Olbmáid vuorru: Vuolgit,Mennenes tur: Flytt brikker
+P1_WIN_SOLDIER,Women win! All soldiers killed,Naiset voittavat! Kaikki sotilaat tapettu,Gálgut vuitet! Buot soalddáhat goddojuvvojedje,Kvinnene vinner! Alle soldater slått ut
+P2_WIN_SOLDIER,Men win! All soldiers killed,Miehet voittavat! Kaikki sotilaat tapettu,Olbmát vuitet! Buot soalddáhat goddojuvvojedje,Mennene vinner! Alle soldater slått ut
+P1_WIN_QUEEN,Women win! Queen killed,Naiset voittavat! Kuningatar tapettu,Gálgut vuitet! Dronnet goddojuvvui,Kvinnene vinner! Dronningen slått ut
+P2_WIN_QUEEN,Men win! Queen killed,Miehet voittavat! Kuningatar tapettu,Olbmát vuitet! Dronnet goddojuvvui,Mennene vinner! Dronningen slått ut

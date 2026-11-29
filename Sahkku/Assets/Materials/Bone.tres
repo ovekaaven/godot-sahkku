@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bk20cyt5rtsbh"]
+
+[ext_resource type="Texture2D" uid="uid://b2nvm1lu1ucgu" path="res://Assets/Materials/M_bone_base.png" id="1_vvtk2"]
+
+[resource]
+albedo_texture = ExtResource("1_vvtk2")
+roughness = 0.5

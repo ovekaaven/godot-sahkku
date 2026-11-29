@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://dcvq5yb2eajuw"]
+
+[ext_resource type="Script" uid="uid://cs4rc600npvce" path="res://Assets/Scripts/game.ts" id="1_4iy6t"]
+[ext_resource type="PackedScene" uid="uid://cl2ed7cblv6pc" path="res://Assets/Prefabs/Board.tscn" id="1_cycvv"]
+[ext_resource type="PackedScene" uid="uid://c6815yiw0a56c" path="res://Assets/Scenes/AudioPlayer.tscn" id="2_4iy6t"]
+[ext_resource type="Texture2D" uid="uid://dnlf1wb5lra12" path="res://Assets/Materials/UI/Btn_close.tres" id="2_53qdw"]
+[ext_resource type="Material" uid="uid://b3eaxn3x5qx2x" path="res://Assets/Materials/RockBG.tres" id="2_dgnlb"]
+[ext_resource type="PackedScene" uid="uid://bkspsoecxn3nr" path="res://Assets/Prefabs/Sopuli.tscn" id="3_a61fr"]
+[ext_resource type="PackedScene" uid="uid://cu47d5dpace8t" path="res://Assets/Prefabs/CircleButton.tscn" id="3_g3py7"]
+[ext_resource type="PackedScene" uid="uid://br2m6mcbr1amq" path="res://Assets/Prefabs/D4.tscn" id="4_owchf"]
+[ext_resource type="Material" uid="uid://b4g8r0svmr24g" path="res://Assets/Materials/D4Highlight.tres" id="6_jqtiv"]
+
+[sub_resource type="Environment" id="Environment_jqtiv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cycvv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ltsxh"]
+
+[node name="Game" type="Node3D" unique_id=275436369]
+script = ExtResource("1_4iy6t")
+boardScalar = Vector2(1.784, -3.31)
+
+[node name="AudioPlayer" parent="." unique_id=463994049 instance=ExtResource("2_4iy6t")]
+max_polyphony = 4
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1983999339]
+
+[node name="StateText" type="Label" parent="HUD" unique_id=439752653]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.1
+anchor_right = 0.95
+anchor_bottom = 0.1
+offset_right = 40.0
+offset_bottom = 57.0
+
+[node name="RollButton" type="Button" parent="HUD" unique_id=838788479]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.875
+anchor_right = 0.5
+anchor_bottom = 0.875
+offset_left = -100.0
+offset_top = -36.5
+offset_right = 100.0
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "BUTTON_ROLL"
+
+[node name="CloseButton" parent="HUD" unique_id=1423019851 instance=ExtResource("3_g3py7")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 1
+texture_normal = ExtResource("2_53qdw")
+button_normal_color = Color(0.90588236, 0.42352942, 0.42352942, 1)
+button_pressed_color = Color(0.8, 0.2901961, 0.2901961, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=962678118]
+environment = SubResource("Environment_jqtiv")
+
+[node name="Directional Light" type="DirectionalLight3D" parent="." unique_id=646815676]
+transform = Transform3D(0.86689675, 0, 0.49848774, -0.29018116, 0.81310076, 0.5046405, -0.40532076, -0.582123, 0.7048744, 0, 3, 0)
+rotation_order = 4
+light_color = Color(1, 0.85882354, 0.7254902, 1)
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="Main Camera" type="Camera3D" parent="." unique_id=1485971604]
+transform = Transform3D(0.96547264, 0.20302105, -0.16323313, 0, 0.62660384, 0.77933794, 0.2605045, -0.7524295, 0.60496885, 7.6, 20, 14)
+projection = 1
+size = 17.9
+near = 1.2
+far = 1000.0
+
+[node name="Board" parent="." unique_id=1953682563 instance=ExtResource("1_cycvv")]
+transform = Transform3D(-5.2453668e-08, 0, 1, 0, 1, 0, -1.2, 0, -4.371139e-08, 0, 0, 0)
+rotation_order = 4
+
+[node name="Ground1" type="MeshInstance3D" parent="." unique_id=1817442401]
+transform = Transform3D(19.588, 0, 0, 0, 19.588, 0, 0, 0, 26.653, 11, -0.7, 7.9)
+rotation_order = 4
+mesh = SubResource("PlaneMesh_cycvv")
+surface_material_override/0 = ExtResource("2_dgnlb")
+
+[node name="Ground2" type="MeshInstance3D" parent="." unique_id=1022242427]
+transform = Transform3D(19.588, 0, 0, 0, 19.588, 0, 0, 0, -26.653, 11, -0.7, -45.406)
+rotation_order = 4
+mesh = SubResource("PlaneMesh_cycvv")
+surface_material_override/0 = ExtResource("2_dgnlb")
+
+[node name="Sopuli" parent="." unique_id=345755610 instance=ExtResource("3_a61fr")]
+transform = Transform3D(0.88047737, 0, 0.4740882, 0, 1, 0, -0.4740882, 0, 0.88047737, 9.03, 0, -10.64)
+rotation_order = 4
+
+[node name="Die1" parent="." unique_id=181210156 instance=ExtResource("4_owchf")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 14.68, 0, 6.32)
+rotation_order = 4
+
+[node name="Die2" parent="." unique_id=1967283199 instance=ExtResource("4_owchf")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 17.8, 0, 7.13)
+rotation_order = 4
+
+[node name="Die3" parent="." unique_id=2127928277 instance=ExtResource("4_owchf")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 20.93, 0, 7.98)
+rotation_order = 4
+
+[node name="DieHighlight1" type="MeshInstance3D" parent="." unique_id=1784690762]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 5, 14.74, -0.69, 9.45)
+visible = false
+mesh = SubResource("PlaneMesh_ltsxh")
+surface_material_override/0 = ExtResource("6_jqtiv")
+
+[node name="DieHighlight2" type="MeshInstance3D" parent="." unique_id=1247622123]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 5, 17.8, -0.69, 9.45)
+visible = false
+mesh = SubResource("PlaneMesh_ltsxh")
+surface_material_override/0 = ExtResource("6_jqtiv")
+
+[node name="DieHighlight3" type="MeshInstance3D" parent="." unique_id=744692308]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 5, 21.02, -0.69, 9.45)
+visible = false
+mesh = SubResource("PlaneMesh_ltsxh")
+surface_material_override/0 = ExtResource("6_jqtiv")
+
+[node name="P1Captures" type="Marker3D" parent="." unique_id=76976843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.86, -0.53, 2.49)
+
+[node name="P2Captures" type="Marker3D" parent="." unique_id=575027671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.71, -8.91)
+
+[node name="BotTimer" type="Timer" parent="." unique_id=1194869768]
+one_shot = true
+
+[connection signal="pressed" from="HUD/RollButton" to="." method="_on_roll_button_pressed"]
+[connection signal="pressed" from="HUD/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="throw_complete" from="Die1" to="." method="_on_die_throw_complete"]
+[connection signal="throw_complete" from="Die2" to="." method="_on_die_throw_complete"]
+[connection signal="throw_complete" from="Die3" to="." method="_on_die_throw_complete"]
+[connection signal="timeout" from="BotTimer" to="." method="_on_bot_timer_timeout"]

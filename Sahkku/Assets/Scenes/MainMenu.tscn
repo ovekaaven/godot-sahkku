@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://7fa30dudguxl"]
+
+[ext_resource type="Script" uid="uid://cpylxbo4ysumy" path="res://Assets/Scripts/main_menu.ts" id="1_o1tui"]
+[ext_resource type="Texture2D" uid="uid://b3ek4lknd4vt1" path="res://Assets/Materials/UI/rocks.jpg" id="1_pi1tf"]
+[ext_resource type="Texture2D" uid="uid://15o3mt7cm8un" path="res://Assets/Theme/Sahkku_logo.tres" id="2_pi1tf"]
+[ext_resource type="PackedScene" uid="uid://bbr5g0x85t6yb" path="res://Assets/Prefabs/LangSelect.tscn" id="4_q5p6k"]
+[ext_resource type="PackedScene" uid="uid://cu47d5dpace8t" path="res://Assets/Prefabs/CircleButton.tscn" id="5_eqyh1"]
+[ext_resource type="Texture2D" uid="uid://bk1bcwv0dmyps" path="res://Assets/Materials/UI/Checkmark.tres" id="5_m0f51"]
+[ext_resource type="Texture2D" uid="uid://ubr1txte10cc" path="res://Assets/Materials/UI/Icon_sounds.tres" id="6_ho3wo"]
+[ext_resource type="Texture2D" uid="uid://ylyr1lb0b4cv" path="res://Assets/Materials/UI/Queen1.tres" id="6_o1tui"]
+[ext_resource type="Texture2D" uid="uid://8u1aq0kubckg" path="res://Assets/Materials/UI/Queen2.tres" id="7_q5p6k"]
+[ext_resource type="Texture2D" uid="uid://b5fhj0vs1p4k5" path="res://Assets/Materials/UI/King.tres" id="8_eqyh1"]
+
+[node name="Control" type="Control" unique_id=273559434]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o1tui")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1594790248]
+modulate = Color(0.3764706, 0.3764706, 0.3764706, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_pi1tf")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Panels" type="Control" parent="." unique_id=1728650046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuPanel" type="Control" parent="Panels" unique_id=867175348]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="Panels/MainMenuPanel" unique_id=1669184076]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LogoVBox" type="VBoxContainer" parent="Panels/MainMenuPanel/MainVBox" unique_id=1833281400]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+alignment = 1
+
+[node name="DigiLabel" type="Label" parent="Panels/MainMenuPanel/MainVBox/LogoVBox" unique_id=780319014]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.627451)
+theme_override_font_sizes/font_size = 64
+text = "DIGI"
+
+[node name="SahkkuMargin" type="MarginContainer" parent="Panels/MainMenuPanel/MainVBox/LogoVBox" unique_id=1387347014]
+layout_mode = 2
+theme_override_constants/margin_left = -40
+theme_override_constants/margin_top = -40
+theme_override_constants/margin_right = -40
+theme_override_constants/margin_bottom = -15
+
+[node name="SahkkuLogo" type="TextureRect" parent="Panels/MainMenuPanel/MainVBox/LogoVBox/SahkkuMargin" unique_id=1550449741]
+layout_mode = 2
+texture = ExtResource("2_pi1tf")
+
+[node name="MainButtons" type="VBoxContainer" parent="Panels/MainMenuPanel/MainVBox" unique_id=1536721177]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+size_flags_stretch_ratio = 2.0
+
+[node name="SoloButton" type="Button" parent="Panels/MainMenuPanel/MainVBox/MainButtons" unique_id=1742079056]
+layout_mode = 2
+text = "MENU_SOLO"
+
+[node name="VersusButton" type="Button" parent="Panels/MainMenuPanel/MainVBox/MainButtons" unique_id=1179520436]
+layout_mode = 2
+text = "MENU_VERSUS"
+
+[node name="RulesButton" type="Button" parent="Panels/MainMenuPanel/MainVBox/MainButtons" unique_id=731170035]
+layout_mode = 2
+text = "MENU_RULES"
+
+[node name="QuitButton" type="Button" parent="Panels/MainMenuPanel/MainVBox/MainButtons" unique_id=1987473827]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_QUIT"
+
+[node name="MainOptions" type="HBoxContainer" parent="Panels/MainMenuPanel/MainVBox" unique_id=650646222]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EmptyBox" type="Control" parent="Panels/MainMenuPanel/MainVBox/MainOptions" unique_id=1605826427]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LangSelect" parent="Panels/MainMenuPanel/MainVBox/MainOptions" unique_id=165283168 instance=ExtResource("4_q5p6k")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+alignment = 1
+
+[node name="SoundHBox" type="HBoxContainer" parent="Panels/MainMenuPanel/MainVBox/MainOptions" unique_id=837508766]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="SoundToggle" parent="Panels/MainMenuPanel/MainVBox/MainOptions/SoundHBox" unique_id=1423019851 instance=ExtResource("5_eqyh1")]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("6_ho3wo")
+text = "TOGGLE_SOUNDS"
+button_normal_color = Color(1, 1, 1, 0)
+button_pressed_color = Color(1, 1, 1, 1)
+outline_pressed_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+button_scale = 0.75
+
+[node name="MusicToggle" parent="Panels/MainMenuPanel/MainVBox/MainOptions/SoundHBox" unique_id=1092002907 instance=ExtResource("5_eqyh1")]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("6_ho3wo")
+text = "TOGGLE_MUSIC"
+button_normal_color = Color(1, 1, 1, 0)
+button_pressed_color = Color(1, 1, 1, 1)
+outline_pressed_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+button_scale = 0.75
+
+[node name="OptionsPanel" type="Control" parent="Panels" unique_id=544002651]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsVBox" type="VBoxContainer" parent="Panels/OptionsPanel" unique_id=1028052175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsControls" type="GridContainer" parent="Panels/OptionsPanel/OptionsVBox" unique_id=1509594278]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 2.0
+columns = 2
+
+[node name="EvenContainer" type="HBoxContainer" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=1584630514]
+layout_mode = 2
+alignment = 2
+
+[node name="EvenLabel" type="Label" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/EvenContainer" unique_id=709282273]
+layout_mode = 2
+text = "OPTIONS_EVENODDS"
+
+[node name="EvenControl" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=1649685499 instance=ExtResource("5_eqyh1")]
+layout_mode = 2
+toggle_mode = true
+texture_pressed = ExtResource("5_m0f51")
+button_pressed_color = Color(1, 1, 1, 1)
+outline_pressed_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+button_scale = 0.5
+keep_size = false
+
+[node name="P1Container" type="HBoxContainer" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=687629912]
+layout_mode = 2
+alignment = 2
+
+[node name="P1Icon" type="TextureRect" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/P1Container" unique_id=346583939]
+layout_mode = 2
+texture = ExtResource("6_o1tui")
+expand_mode = 3
+
+[node name="P1Label" type="Label" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/P1Container" unique_id=685739867]
+layout_mode = 2
+text = "OPTIONS_P1"
+vertical_alignment = 1
+
+[node name="P1Control" type="OptionButton" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=439736040]
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "OPTIONS_WOOD"
+popup/item_0/id = 0
+popup/item_1/text = "OPTIONS_STONE"
+popup/item_1/id = 1
+
+[node name="P2Container" type="HBoxContainer" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=1542571311]
+layout_mode = 2
+alignment = 2
+
+[node name="P2Icon" type="TextureRect" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/P2Container" unique_id=1553289518]
+layout_mode = 2
+texture = ExtResource("7_q5p6k")
+expand_mode = 3
+
+[node name="P2Label" type="Label" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/P2Container" unique_id=2009993657]
+layout_mode = 2
+text = "OPTIONS_P2"
+
+[node name="P2Control" type="OptionButton" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=658205373]
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "OPTIONS_WOOD"
+popup/item_0/id = 0
+popup/item_1/text = "OPTIONS_STONE"
+popup/item_1/id = 1
+
+[node name="KingContainer" type="HBoxContainer" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=1866534204]
+layout_mode = 2
+alignment = 2
+
+[node name="KingIcon" type="TextureRect" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/KingContainer" unique_id=600435722]
+layout_mode = 2
+texture = ExtResource("8_eqyh1")
+expand_mode = 3
+
+[node name="KingLabel" type="Label" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/KingContainer" unique_id=1580032684]
+layout_mode = 2
+text = "OPTIONS_KING"
+
+[node name="KingControl" type="OptionButton" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=27326594]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "OPTIONS_WOOD"
+popup/item_0/id = 0
+popup/item_1/text = "OPTIONS_STONE"
+popup/item_1/id = 1
+
+[node name="OptionsButtons" type="VBoxContainer" parent="Panels/OptionsPanel/OptionsVBox" unique_id=1060388187]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+
+[node name="PlayButton" type="Button" parent="Panels/OptionsPanel/OptionsVBox/OptionsButtons" unique_id=423936360]
+layout_mode = 2
+text = "BUTTON_PLAY"
+
+[node name="BackButton" type="Button" parent="Panels/OptionsPanel/OptionsVBox/OptionsButtons" unique_id=1987681074]
+layout_mode = 2
+text = "BUTTON_BACK"
+
+[node name="FullScreenButton" type="Button" parent="." unique_id=890211887]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -374.0
+offset_bottom = 73.0
+grow_horizontal = 0
+theme_type_variation = &"FlatButton"
+text = "TOGGLE_FULLSCREEN"
+flat = true
+autowrap_mode = 2
+
+[connection signal="pressed" from="Panels/MainMenuPanel/MainVBox/MainButtons/SoloButton" to="." method="_on_solo_button_pressed"]
+[connection signal="pressed" from="Panels/MainMenuPanel/MainVBox/MainButtons/VersusButton" to="." method="_on_versus_button_pressed"]
+[connection signal="pressed" from="Panels/MainMenuPanel/MainVBox/MainButtons/RulesButton" to="." method="_on_rules_button_pressed"]
+[connection signal="pressed" from="Panels/MainMenuPanel/MainVBox/MainButtons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="toggled" from="Panels/MainMenuPanel/MainVBox/MainOptions/SoundHBox/SoundToggle" to="." method="_on_sound_toggle_toggled"]
+[connection signal="toggled" from="Panels/MainMenuPanel/MainVBox/MainOptions/SoundHBox/MusicToggle" to="." method="_on_music_toggle_toggled"]
+[connection signal="pressed" from="Panels/OptionsPanel/OptionsVBox/OptionsButtons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Panels/OptionsPanel/OptionsVBox/OptionsButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="FullScreenButton" to="." method="_on_full_screen_button_pressed"]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bbr5g0x85t6yb"]
+
+[ext_resource type="Script" uid="uid://d1wglgsp0jfk5" path="res://Assets/Scripts/lang_select.ts" id="1_e5djo"]
+[ext_resource type="Texture2D" uid="uid://elu0e7k0xfe0" path="res://Assets/Materials/UI/Icon_direction.tres" id="1_ybggo"]
+[ext_resource type="Script" uid="uid://ck1txcke0qrbw" path="res://Assets/Scripts/shade_button.ts" id="2_e5djo"]
+[ext_resource type="Texture2D" uid="uid://y6j8jvtnosxm" path="res://Assets/Localization/Flags/en.png" id="3_ochnk"]
+
+[node name="LangSelect" type="HBoxContainer" unique_id=165283168]
+offset_right = 420.0
+offset_bottom = 101.0
+script = ExtResource("1_e5djo")
+
+[node name="PrevLangButton" type="TextureButton" parent="." unique_id=1710281351]
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("1_ybggo")
+flip_h = true
+script = ExtResource("2_e5djo")
+pressed_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+
+[node name="LangFlag" type="TextureRect" parent="." unique_id=1056543812]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+texture = ExtResource("3_ochnk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NextLangButton" type="TextureButton" parent="." unique_id=194500376]
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("1_ybggo")
+script = ExtResource("2_e5djo")
+pressed_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+
+[connection signal="pressed" from="PrevLangButton" to="." method="_on_prev_lang_button_pressed"]
+[connection signal="pressed" from="NextLangButton" to="." method="_on_next_lang_button_pressed"]
