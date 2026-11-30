@@ -11,7 +11,7 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/materials/M_base_rock.png"
+source_file="res://Assets/Materials/M_base_rock.png"
 dest_files=["res://.godot/imported/M_base_rock.png-2e76d1968c8a39839a55fc79aa7bf9a3.s3tc.ctex"]
 
 [params]
