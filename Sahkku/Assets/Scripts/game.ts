@@ -1,4 +1,5 @@
 import "./compat/message_channel"; // polyfill needed by HeuristicPlayerAgent
+import "./compat/performance"; // polyfill needed by HeuristicPlayerAgent
 import { AbortController, AbortSignal } from "./compat/abort_controller";
 import {
 	Button,
