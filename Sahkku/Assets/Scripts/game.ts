@@ -1,40 +1,40 @@
 import "./compat/message_channel"; // polyfill needed by HeuristicPlayerAgent
 import { AbortController, AbortSignal } from "./compat/abort_controller";
 import {
-    Button,
-    Callable,
-    InputEvent,
-    InputEventMouseButton, int64,
-    Label,
-    MouseButton,
-    Node,
-    Node3D,
-    PackedScene,
-    ResourceLoader, Time, Timer,
-    Variant,
-    Vector2,
-    Vector3
+	Button,
+	Callable,
+	InputEvent,
+	InputEventMouseButton, int64,
+	Label,
+	MouseButton,
+	Node,
+	Node3D,
+	PackedScene,
+	ResourceLoader, Time, Timer,
+	Variant,
+	Vector2,
+	Vector3
 } from "godot";
 import { Export } from "godot.annotations";
 import {
-    EngineOptions,
-    GameState, HeuristicDifficulty,
-    HeuristicPlayerAgent,
-    HumanInteraction,
-    HumanPlayerAgent,
-    Move,
-    Piece,
-    PieceOwner,
-    PieceType,
-    Place,
-    PlayerAgent,
-    RandomPlayerAgent,
-    RerollDecision,
-    RuleEvent,
-    RuleEventKind,
-    RulesEngine,
-    TurnPhase,
-    WinReason
+	EngineOptions,
+	GameState, HeuristicDifficulty,
+	HeuristicPlayerAgent,
+	HumanInteraction,
+	HumanPlayerAgent,
+	Move,
+	Piece,
+	PieceOwner,
+	PieceType,
+	Place,
+	PlayerAgent,
+	RandomPlayerAgent,
+	RerollDecision,
+	RuleEvent,
+	RuleEventKind,
+	RulesEngine,
+	TurnPhase,
+	WinReason
 } from "sahkku";
 import D4 from "./D4";
 import Settings, {Difficulty, Mode, Model} from "./settings";
@@ -55,7 +55,7 @@ export default class Game extends Node3D implements HumanInteraction {
 	highlights!: Node3D[];
 	p1CaptureMark!: Node3D;
 	p2CaptureMark!: Node3D;
-    botTimer!: Timer;
+	botTimer!: Timer;
 
 	markers!: Marker[];
 	pieces!: Figure[];
@@ -65,24 +65,24 @@ export default class Game extends Node3D implements HumanInteraction {
 
 	throws_in_progress: number = 0;
 	selected_piece: Piece | null = null;
-    selected_move: Move | null = null;
+	selected_move: Move | null = null;
 	p1_captures: number = 0;
 	p2_captures: number = 0;
 
-    abort_controller!: AbortController;
+	abort_controller!: AbortController;
 
-    p1_agent!: PlayerAgent;
-    p2_agent!: PlayerAgent;
+	p1_agent!: PlayerAgent;
+	p2_agent!: PlayerAgent;
 
-    botSpeed: number = 1000; // msec
+	botSpeed: number = 1000; // msec
 
-    decide_time: int64 = 0;
-    decide_callback: (() => void) | undefined;
+	decide_time: int64 = 0;
+	decide_callback: (() => void) | undefined;
 
-    reroll_resolve: ((value: RerollDecision | PromiseLike<RerollDecision>) => void) | undefined;
-    reroll_reject: ((reason?: unknown) => void) | undefined;
-    move_resolve: ((value: Move | PromiseLike<Move>) => void) | undefined;
-    move_reject: ((reason?: unknown) => void) | undefined;
+	reroll_resolve: ((value: RerollDecision | PromiseLike<RerollDecision>) => void) | undefined;
+	reroll_reject: ((reason?: unknown) => void) | undefined;
+	move_resolve: ((value: Move | PromiseLike<Move>) => void) | undefined;
+	move_reject: ((reason?: unknown) => void) | undefined;
 
 	override _ready(): void {
 		this.audioPlayer = this.get_node("AudioPlayer") as AudioPlayer;
@@ -100,7 +100,7 @@ export default class Game extends Node3D implements HumanInteraction {
 		]
 		this.p1CaptureMark = this.get_node("P1Captures") as Node3D;
 		this.p2CaptureMark = this.get_node("P2Captures") as Node3D;
-        this.botTimer = this.get_node("BotTimer") as Timer;
+		this.botTimer = this.get_node("BotTimer") as Timer;
 
 		const ruleSet = Settings.instance.ruleSet;
 		this.markers = new Array(ruleSet.board.width * ruleSet.board.height);
@@ -115,53 +115,53 @@ export default class Game extends Node3D implements HumanInteraction {
 		this.gameState = this.rulesEngine.initGame(
 			engineOptions, this.randomSource);
 
-        this.abort_controller = new AbortController();
+		this.abort_controller = new AbortController();
 
-        switch (Settings.instance.mode) {
-            case Mode.Solo:
-                this.p1_agent = new HumanPlayerAgent(PieceOwner.P1, null, this);
-                let heuristic_difficulty: HeuristicDifficulty | undefined;
-                switch (Settings.instance.difficulty) {
-                    case Difficulty.Easy:
-                        heuristic_difficulty = "easy";
-                        break;
-                    case Difficulty.Medium:
-                        heuristic_difficulty = "medium";
-                        break;
-                    case Difficulty.Hard:
-                        heuristic_difficulty = "hard";
-                        break;
-                }
-                if (heuristic_difficulty !== undefined) {
-                    this.p2_agent = new HeuristicPlayerAgent(PieceOwner.P2, null, this.rulesEngine, {
-                        difficulty: heuristic_difficulty,
-                        random: this.randomSource,
-                        executor: workerSearch
-                    });
-                } else {
-                    this.p2_agent = new RandomPlayerAgent(PieceOwner.P2, null, this.randomSource);
-                }
-                break;
-            default:
-                this.p1_agent = new HumanPlayerAgent(PieceOwner.P1, null, this);
-                this.p2_agent = new HumanPlayerAgent(PieceOwner.P2, null, this);
-                break;
-        }
+		switch (Settings.instance.mode) {
+			case Mode.Solo:
+				this.p1_agent = new HumanPlayerAgent(PieceOwner.P1, null, this);
+				let heuristic_difficulty: HeuristicDifficulty | undefined;
+				switch (Settings.instance.difficulty) {
+					case Difficulty.Easy:
+						heuristic_difficulty = "easy";
+						break;
+					case Difficulty.Medium:
+						heuristic_difficulty = "medium";
+						break;
+					case Difficulty.Hard:
+						heuristic_difficulty = "hard";
+						break;
+				}
+				if (heuristic_difficulty !== undefined) {
+					this.p2_agent = new HeuristicPlayerAgent(PieceOwner.P2, null, this.rulesEngine, {
+						difficulty: heuristic_difficulty,
+						random: this.randomSource,
+						executor: workerSearch
+					});
+				} else {
+					this.p2_agent = new RandomPlayerAgent(PieceOwner.P2, null, this.randomSource);
+				}
+				break;
+			default:
+				this.p1_agent = new HumanPlayerAgent(PieceOwner.P1, null, this);
+				this.p2_agent = new HumanPlayerAgent(PieceOwner.P2, null, this);
+				break;
+		}
 
 		this.populateBoard();
-        this.startTurn();
+		this.startTurn();
 	}
 
-    override _exit_tree(): void {
-        this.abort_controller.abort();
-        this.botTimer.stop();
-        if (this.move_reject != null) {
-            this.move_reject("AbortError");
-        }
-        if (this.reroll_reject != null) {
-            this.reroll_reject("AbortError");
-        }
-    }
+	override _exit_tree(): void {
+		this.abort_controller.abort();
+		this.botTimer.stop();
+		if (this.move_reject != null) {
+			this.move_reject("AbortError");
+		}
+		if (this.reroll_reject != null) {
+			this.reroll_reject("AbortError");
+		}
+	}
 
 	GetScaledBoardPosition(x: number, y: number): Vector3 {
 		return new Vector3(x * this.boardScalar.x, 0.0, y * this.boardScalar.y);
@@ -295,46 +295,52 @@ export default class Game extends Node3D implements HumanInteraction {
 		}
 	}
 
-    getCurrentAgent(): PlayerAgent | null {
-        switch (this.gameState.currentPlayer) {
-            case PieceOwner.P1:
-                return this.p1_agent;
-            case PieceOwner.P2:
-                return this.p2_agent;
-            default:
-                return null;
-        }
-    }
+	getCurrentAgent(): PlayerAgent | null {
+		switch (this.gameState.currentPlayer) {
+			case PieceOwner.P1:
+				return this.p1_agent;
+			case PieceOwner.P2:
+				return this.p2_agent;
+			default:
+				return null;
+		}
+	}
 
-    isPlayerHuman(): boolean {
-        const currentAgent = this.getCurrentAgent();
-        return currentAgent instanceof HumanPlayerAgent;
-    }
+	isPlayerHuman(): boolean {
+		const currentAgent = this.getCurrentAgent();
+		return currentAgent instanceof HumanPlayerAgent;
+	}
 
-    startDecideTimer(): void {
-        this.decide_time = Time.get_ticks_msec();
-    }
+	startDecideTimer(): void {
+		if (!this.isPlayerHuman()) {
+			this.decide_time = Time.get_ticks_msec();
+            this.showState();
+			this.stateText.text = this.tr(this.stateText.text) + " — " + this.tr("THINKING");
+		}
+	}
 
-    completeTimedDecision(callback: () => void): void {
-        if (this.isPlayerHuman()) {
-            callback();
-        } else {
-            const left = this.decide_time + this.botSpeed - Time.get_ticks_msec();
-            if (left > 0) {
-                this.decide_callback = callback;
-                this.botTimer.start(left / 1000);
-            } else {
-                callback();
-            }
-        }
-    }
+	completeTimedDecision(callback: () => void): void {
+		if (this.isPlayerHuman()) {
+			callback();
+		} else {
+			const left = this.decide_time + this.botSpeed - Time.get_ticks_msec();
+			if (left > 0) {
+				this.decide_callback = callback;
+				this.botTimer.start(left / 1000);
+			} else {
+                this.showState();
+				callback();
+			}
+		}
+	}
 
-    _on_bot_timer_timeout(): void {
-        const callback = this.decide_callback;
-        if (callback === undefined) return;
-        this.decide_callback = undefined;
-        callback();
-    }
+	_on_bot_timer_timeout(): void {
+		const callback = this.decide_callback;
+		if (callback === undefined) return;
+		this.decide_callback = undefined;
+        this.showState();
+		callback();
+	}
 
 	startTurn(): void {
 		this.showState();
@@ -343,19 +349,20 @@ export default class Game extends Node3D implements HumanInteraction {
 		}
 		this.rollButton.disabled = false;
 
-        // Currently, human players are expected to explicitly click Roll.
-        // (This might change in the future.)
-        if (!this.isPlayerHuman()) {
-            this.rollDice();
-        }
+		// Currently, human players are expected to explicitly click Roll.
+		// (This might change in the future.)
+		if (!this.isPlayerHuman()) {
+            this.startDecideTimer(); // show "thinking" for consistency
+			this.rollDice();
+		}
 	}
 
-    nextTurn(): void {
-        this.rulesEngine.nextPlayerTurn(this.gameState);
-        this.startTurn();
-    }
+	nextTurn(): void {
+		this.rulesEngine.nextPlayerTurn(this.gameState);
+		this.startTurn();
+	}
 
-    gameOver(): void {
+	gameOver(): void {
 		this.showState();
 		for (let die = 0; die < 3; die++) {
 			this.highlights[die].visible = false;
@@ -406,31 +413,31 @@ export default class Game extends Node3D implements HumanInteraction {
 	selectPlace(place_id: number): void {
 		if (this.selected_piece == null) return;
 
-        const move = new Move(this.selected_piece.id, place_id);
+		const move = new Move(this.selected_piece.id, place_id);
 
-        if (this.reroll_resolve != null) {
-            this.selected_move = move;
-            this.reroll_resolve(RerollDecision.KeepDiceAndProceed);
-            return;
-        }
+		if (this.reroll_resolve != null) {
+			this.selected_move = move;
+			this.reroll_resolve(RerollDecision.KeepDiceAndProceed);
+			return;
+		}
 
-        if (this.move_resolve != null) {
-            this.move_resolve(move);
-            return;
-        }
+		if (this.move_resolve != null) {
+			this.move_resolve(move);
+			return;
+		}
 	}
 
 	applyMove(move: Move | null): void {
-        this.deselectPiece();
-        this.hideSelectablePieces();
+		this.deselectPiece();
+		this.hideSelectablePieces();
 
-        if (move == null) {
-            // Bots may return null if there are no legal moves.
-            // Although we should have already checked for that,
-            // handle it anyway in order to keep the compiler happy.
-            this.nextTurn();
-            return;
-        }
+		if (move == null) {
+			// Bots may return null if there are no legal moves.
+			// Although we should have already checked for that,
+			// handle it anyway in order to keep the compiler happy.
+			this.nextTurn();
+			return;
+		}
 
 		const events = this.rulesEngine.applyMove(this.gameState, move);
 		events.forEach((event: RuleEvent) => {
@@ -470,80 +477,80 @@ export default class Game extends Node3D implements HumanInteraction {
 		} else {
 			this.showActiveDie();
 			this.showSelectablePieces();
-            this.prepareMove();
+			this.prepareMove();
 		}
 	}
 
-    prepareMove(): void {
-        const currentAgent = this.getCurrentAgent();
-        if (currentAgent != null) {
-            this.startDecideTimer();
-            const legalMoves = this.rulesEngine.getLegalMoves(this.gameState);
-            currentAgent.decideMove(this.gameState, legalMoves, this.abort_controller.signal)
-                .then((move) => {
-                    this.move_resolve = undefined;
-                    this.move_reject = undefined;
-                    this.completeTimedDecision(() => {
-                        this.applyMove(move);
-                    })
-                })
-                .catch((reason) => {
-                    this.move_resolve = undefined;
-                    this.move_reject = undefined;
-                    if (reason == "AbortError") return;
-                    // TODO: maybe log other errors
-                });
-        }
-    }
-
-    requestMove(state: GameState, legalMoves: readonly Move[], signal?: AbortSignal): Promise<Move> {
-        if (this.selected_move != null) {
-            const move = this.selected_move;
-            this.selected_move = null;
-            return Promise.resolve(move);
-        }
-
-        return new Promise<Move>((resolve, reject) => {
-            this.move_resolve = resolve;
-            this.move_reject = reject;
-        });
-    }
-
-    rollDice(): void {
-        if (this.throws_in_progress > 0 ||
-            this.gameState.rerollDecisionMade ||
-            this.gameState.gameOver) return;
-
-        this.rollButton.disabled = true;
-        this.deselectPiece();
-        this.hideSelectablePieces();
-        if (this.gameState.isRollPhase) {
-            this.dice.forEach((die: D4) => {
-                this.throws_in_progress++;
-                die.start_throw();
-            })
-            this.audioPlayer.play_random_sound("BircutGolbma");
-        } else {
-            this.throws_in_progress++;
-            this.dice[0].start_throw();
-            this.audioPlayer.play_random_sound("BircutOkta");
-        }
-    }
-
-	_on_roll_button_pressed(): void {
-        if (this.isPlayerHuman()) {
-            this.rollDice();
-        }
+	prepareMove(): void {
+		const currentAgent = this.getCurrentAgent();
+		if (currentAgent != null) {
+			this.startDecideTimer();
+			const legalMoves = this.rulesEngine.getLegalMoves(this.gameState);
+			currentAgent.decideMove(this.gameState, legalMoves, this.abort_controller.signal)
+				.then((move) => {
+					this.move_resolve = undefined;
+					this.move_reject = undefined;
+					this.completeTimedDecision(() => {
+						this.applyMove(move);
+					})
+				})
+				.catch((reason) => {
+					this.move_resolve = undefined;
+					this.move_reject = undefined;
+					if (reason == "AbortError") return;
+					// TODO: maybe log other errors
+				});
+		}
 	}
 
-    requestReroll(state: GameState, signal?: AbortSignal): Promise<RerollDecision> {
-        return new Promise<RerollDecision>((resolve, reject) => {
-            this.reroll_resolve = resolve;
-            this.reroll_reject = reject;
-        });
-    }
+	requestMove(state: GameState, legalMoves: readonly Move[], signal?: AbortSignal): Promise<Move> {
+		if (this.selected_move != null) {
+			const move = this.selected_move;
+			this.selected_move = null;
+			return Promise.resolve(move);
+		}
 
-    _on_all_throws_complete(): void {
+		return new Promise<Move>((resolve, reject) => {
+			this.move_resolve = resolve;
+			this.move_reject = reject;
+		});
+	}
+
+	rollDice(): void {
+		if (this.throws_in_progress > 0 ||
+			this.gameState.rerollDecisionMade ||
+			this.gameState.gameOver) return;
+
+		this.rollButton.disabled = true;
+		this.deselectPiece();
+		this.hideSelectablePieces();
+		if (this.gameState.isRollPhase) {
+			this.dice.forEach((die: D4) => {
+				this.throws_in_progress++;
+				die.start_throw();
+			})
+			this.audioPlayer.play_random_sound("BircutGolbma");
+		} else {
+			this.throws_in_progress++;
+			this.dice[0].start_throw();
+			this.audioPlayer.play_random_sound("BircutOkta");
+		}
+	}
+
+	_on_roll_button_pressed(): void {
+		if (this.isPlayerHuman()) {
+			this.rollDice();
+		}
+	}
+
+	requestReroll(state: GameState, signal?: AbortSignal): Promise<RerollDecision> {
+		return new Promise<RerollDecision>((resolve, reject) => {
+			this.reroll_resolve = resolve;
+			this.reroll_reject = reject;
+		});
+	}
+
+	_on_all_throws_complete(): void {
 		if (this.gameState.isRollPhase) {
 			this.rulesEngine.rollDice(this.gameState, this.randomSource);
 		} else {
@@ -563,38 +570,38 @@ export default class Game extends Node3D implements HumanInteraction {
 		this.showActiveDie();
 		this.showSelectablePieces();
 
-        if (canReroll) {
-            this.rollButton.disabled = false;
-            const currentAgent = this.getCurrentAgent();
-            if (currentAgent != null) {
-                this.startDecideTimer();
-                currentAgent.decideReroll(this.gameState, this.abort_controller.signal)
-                    .then((decision) => {
-                        this.reroll_resolve = undefined;
-                        this.reroll_reject = undefined;
-                        switch (decision) {
-                            case RerollDecision.RerollActiveDie:
-                                this.completeTimedDecision(() => {
-                                    this.rollDice();
-                                })
-                                break;
-                            default:
-                                this.rollButton.disabled = true;
-                                this.gameState.rerollDecisionMade = true;
-                                this.prepareMove();
-                        }
-                    })
-                    .catch((reason) => {
-                        this.reroll_resolve = undefined;
-                        this.reroll_reject = undefined;
-                        if (reason == "AbortError") return;
-                        // TODO: maybe log other errors
-                    });
-                return;
-            }
-        }
+		if (canReroll) {
+			this.rollButton.disabled = false;
+			const currentAgent = this.getCurrentAgent();
+			if (currentAgent != null) {
+				this.startDecideTimer();
+				currentAgent.decideReroll(this.gameState, this.abort_controller.signal)
+					.then((decision) => {
+						this.reroll_resolve = undefined;
+						this.reroll_reject = undefined;
+						switch (decision) {
+							case RerollDecision.RerollActiveDie:
+								this.completeTimedDecision(() => {
+									this.rollDice();
+								})
+								break;
+							default:
+								this.rollButton.disabled = true;
+								this.gameState.rerollDecisionMade = true;
+								this.prepareMove();
+						}
+					})
+					.catch((reason) => {
+						this.reroll_resolve = undefined;
+						this.reroll_reject = undefined;
+						if (reason == "AbortError") return;
+						// TODO: maybe log other errors
+					});
+				return;
+			}
+		}
 
-        this.prepareMove();
+		this.prepareMove();
 	}
 
 	_on_die_throw_complete(die: D4): void {
@@ -606,7 +613,7 @@ export default class Game extends Node3D implements HumanInteraction {
 		}
 	}
 
-    _on_close_button_pressed(): void {
+	_on_close_button_pressed(): void {
 		this.get_tree().change_scene_to_file("res://Assets/Scenes/MainMenu.tscn");
 	}
 
