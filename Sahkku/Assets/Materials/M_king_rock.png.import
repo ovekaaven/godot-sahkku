@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmhmcpeanx6px"
-path.s3tc="res://.godot/imported/M_king_rock.png-799f41cf43e0cbb4ee8efdaf834c8cd8.s3tc.ctex"
+path.s3tc="res://.godot/imported/M_king_rock.png-2852ff15ba1ad8e76e9453e9b7b699eb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://Assets/Materials/M_king_rock.png"
-dest_files=["res://.godot/imported/M_king_rock.png-799f41cf43e0cbb4ee8efdaf834c8cd8.s3tc.ctex"]
+dest_files=["res://.godot/imported/M_king_rock.png-2852ff15ba1ad8e76e9453e9b7b699eb.s3tc.ctex"]
 
 [params]
 
