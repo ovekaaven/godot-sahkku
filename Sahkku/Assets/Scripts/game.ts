@@ -55,6 +55,7 @@ export default class Game extends Node3D implements HumanInteraction {
 	highlights!: Node3D[];
 	p1CaptureMark!: Node3D;
 	p2CaptureMark!: Node3D;
+	sopuli!: Node3D;
 	botTimer!: Timer;
 
 	markers!: Marker[];
@@ -100,6 +101,7 @@ export default class Game extends Node3D implements HumanInteraction {
 		]
 		this.p1CaptureMark = this.get_node("P1Captures") as Node3D;
 		this.p2CaptureMark = this.get_node("P2Captures") as Node3D;
+		this.sopuli = this.get_node("Sopuli") as Node3D;
 		this.botTimer = this.get_node("BotTimer") as Timer;
 
 		const ruleSet = Settings.instance.ruleSet;
@@ -119,6 +121,7 @@ export default class Game extends Node3D implements HumanInteraction {
 
 		switch (Settings.instance.mode) {
 			case Mode.Solo:
+				this.sopuli.visible = true;
 				this.p1_agent = new HumanPlayerAgent(PieceOwner.P1, null, this);
 				let heuristic_difficulty: HeuristicDifficulty | undefined;
 				switch (Settings.instance.difficulty) {
@@ -143,6 +146,7 @@ export default class Game extends Node3D implements HumanInteraction {
 				}
 				break;
 			default:
+				this.sopuli.visible = false;
 				this.p1_agent = new HumanPlayerAgent(PieceOwner.P1, null, this);
 				this.p2_agent = new HumanPlayerAgent(PieceOwner.P2, null, this);
 				break;
