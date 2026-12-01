@@ -1,6 +1,6 @@
 import "./compat/message_channel"; // polyfill needed by HeuristicPlayerAgent
 import "./compat/performance"; // polyfill needed by HeuristicPlayerAgent
-import { AbortController, AbortSignal } from "./compat/abort_controller";
+import "./compat/abort_controller"; // AbortController polyfill
 import {
 	Button,
 	Callable,
@@ -319,7 +319,7 @@ export default class Game extends Node3D implements HumanInteraction {
 	startDecideTimer(): void {
 		if (!this.isPlayerHuman()) {
 			this.decide_time = Time.get_ticks_msec();
-            this.showState();
+			this.showState();
 			this.stateText.text = this.tr(this.stateText.text) + " — " + this.tr("THINKING");
 		}
 	}
@@ -333,7 +333,7 @@ export default class Game extends Node3D implements HumanInteraction {
 				this.decide_callback = callback;
 				this.botTimer.start(left / 1000);
 			} else {
-                this.showState();
+				this.showState();
 				callback();
 			}
 		}
@@ -343,7 +343,7 @@ export default class Game extends Node3D implements HumanInteraction {
 		const callback = this.decide_callback;
 		if (callback === undefined) return;
 		this.decide_callback = undefined;
-        this.showState();
+		this.showState();
 		callback();
 	}
 
@@ -357,7 +357,7 @@ export default class Game extends Node3D implements HumanInteraction {
 		// Currently, human players are expected to explicitly click Roll.
 		// (This might change in the future.)
 		if (!this.isPlayerHuman()) {
-            this.startDecideTimer(); // show "thinking" for consistency
+			this.startDecideTimer(); // show "thinking" for consistency
 			this.rollDice();
 		}
 	}
