@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://doou57x17c0f3"
 path.s3tc="res://.godot/imported/M_Board_basecolor.png-8019f8937378267449e8b6cba850039e.s3tc.ctex"
+path.etc2="res://.godot/imported/M_Board_basecolor.png-8019f8937378267449e8b6cba850039e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Materials/M_Board_basecolor.png"
-dest_files=["res://.godot/imported/M_Board_basecolor.png-8019f8937378267449e8b6cba850039e.s3tc.ctex"]
+dest_files=["res://.godot/imported/M_Board_basecolor.png-8019f8937378267449e8b6cba850039e.s3tc.ctex", "res://.godot/imported/M_Board_basecolor.png-8019f8937378267449e8b6cba850039e.etc2.ctex"]
 
 [params]
 

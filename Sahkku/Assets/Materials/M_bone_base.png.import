@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2nvm1lu1ucgu"
 path.s3tc="res://.godot/imported/M_bone_base.png-16d9cde0c48c784901814b5071c6b2cd.s3tc.ctex"
+path.etc2="res://.godot/imported/M_bone_base.png-16d9cde0c48c784901814b5071c6b2cd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Materials/M_bone_base.png"
-dest_files=["res://.godot/imported/M_bone_base.png-16d9cde0c48c784901814b5071c6b2cd.s3tc.ctex"]
+dest_files=["res://.godot/imported/M_bone_base.png-16d9cde0c48c784901814b5071c6b2cd.s3tc.ctex", "res://.godot/imported/M_bone_base.png-16d9cde0c48c784901814b5071c6b2cd.etc2.ctex"]
 
 [params]
 

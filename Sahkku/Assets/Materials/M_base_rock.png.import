@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bydianbu5pqer"
 path.s3tc="res://.godot/imported/M_base_rock.png-2bbb3996fb998e1fcc5659b2ac81275f.s3tc.ctex"
+path.etc2="res://.godot/imported/M_base_rock.png-2bbb3996fb998e1fcc5659b2ac81275f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Materials/M_base_rock.png"
-dest_files=["res://.godot/imported/M_base_rock.png-2bbb3996fb998e1fcc5659b2ac81275f.s3tc.ctex"]
+dest_files=["res://.godot/imported/M_base_rock.png-2bbb3996fb998e1fcc5659b2ac81275f.s3tc.ctex", "res://.godot/imported/M_base_rock.png-2bbb3996fb998e1fcc5659b2ac81275f.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgaini7p8c4ck"
 path.s3tc="res://.godot/imported/M_Sopuli_base_2k.png-ac4863751a76fb59fee4ffdaada8c22c.s3tc.ctex"
+path.etc2="res://.godot/imported/M_Sopuli_base_2k.png-ac4863751a76fb59fee4ffdaada8c22c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Materials/M_Sopuli_base_2k.png"
-dest_files=["res://.godot/imported/M_Sopuli_base_2k.png-ac4863751a76fb59fee4ffdaada8c22c.s3tc.ctex"]
+dest_files=["res://.godot/imported/M_Sopuli_base_2k.png-ac4863751a76fb59fee4ffdaada8c22c.s3tc.ctex", "res://.godot/imported/M_Sopuli_base_2k.png-ac4863751a76fb59fee4ffdaada8c22c.etc2.ctex"]
 
 [params]
 
