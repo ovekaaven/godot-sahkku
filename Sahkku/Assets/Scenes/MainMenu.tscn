@@ -269,6 +269,7 @@ layout_mode = 2
 text = "BUTTON_BACK"
 
 [node name="FullScreenButton" type="Button" parent="." unique_id=890211887]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

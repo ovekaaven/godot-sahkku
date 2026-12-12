@@ -28,7 +28,9 @@ export default class MainMenu extends Control {
 
 		if (OS.has_feature('web')) {
 			const quitButton = this.get_node("%QuitButton") as Button;
+			const fullScreenButton = this.get_node("%FullScreenButton") as Button;
 			quitButton.visible = false;
+			fullScreenButton.visible = false;
 		}
 
 		this.soundToggle.button_pressed = Settings.instance.enableSound;
