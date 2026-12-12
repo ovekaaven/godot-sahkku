@@ -9,7 +9,7 @@ import {
 	Label,
 	MouseButton,
 	Node,
-	Node3D,
+	Node3D, OS,
 	PackedScene,
 	ResourceLoader, Time, Timer,
 	Variant,
@@ -43,6 +43,7 @@ import RandomSource from "./random_source";
 import Figure from "./figure";
 import Marker from "./marker";
 import AudioPlayer from "./audio_player";
+import { browserSearch } from "./browser_search";
 import { workerSearch } from "./worker_search";
 
 export default class Game extends Node3D implements HumanInteraction {
@@ -140,7 +141,7 @@ export default class Game extends Node3D implements HumanInteraction {
 					this.p2_agent = new HeuristicPlayerAgent(PieceOwner.P2, null, this.rulesEngine, {
 						difficulty: heuristic_difficulty,
 						random: this.randomSource,
-						executor: workerSearch
+						executor: OS.has_feature("web") ? browserSearch : workerSearch
 					});
 				} else {
 					this.p2_agent = new RandomPlayerAgent(PieceOwner.P2, null, this.randomSource);
