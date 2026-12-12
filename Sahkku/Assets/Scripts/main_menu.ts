@@ -1,4 +1,4 @@
-import { AudioStreamPlayer, Button, Control, DisplayServer, OptionButton, OS, ProjectSettings } from "godot";
+import { AudioStreamPlayer, Button, Control, DisplayServer, String, OptionButton, OS, ProjectSettings } from "godot";
 import Settings, { Mode } from "./settings";
 import CircleButton from "./circle_button";
 
@@ -51,7 +51,11 @@ export default class MainMenu extends Control {
 	}
 
 	_on_rules_button_pressed(): void {
-		OS.shell_open(ProjectSettings.globalize_path("res://SahkkuRules.pdf"));
+		const file_name = "SahkkuRules.pdf";
+		const full_path = OS.has_feature("editor") ?
+			ProjectSettings.globalize_path("res://" + file_name) :
+			String.path_join(String.get_base_dir(OS.get_executable_path()), file_name);
+		OS.shell_open(full_path);
 	}
 
 	_on_full_screen_button_pressed(): void {
