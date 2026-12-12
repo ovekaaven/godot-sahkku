@@ -1,6 +1,6 @@
 import "./compat/message_channel"; // polyfill needed by searchDecision
 import { JSWorkerParent } from "godot.worker";
-import { executeSearchRequest, SearchRequest, SearchResponse } from "./worker_protocol";
+import { executeSearchRequest, SearchRequest, SearchResponse } from "sahkku";
 
 if (JSWorkerParent !== undefined) {
     JSWorkerParent.onmessage = (request: SearchRequest) => {

@@ -1,6 +1,5 @@
 import { JSWorker } from "godot.worker";
-import { Move, searchDecision, SearchExecutor } from "sahkku";
-import { SearchRequest, SearchResponse } from "./worker_protocol";
+import { Move, searchDecision, SearchExecutor, SearchRequest, SearchResponse } from "sahkku";
 
 export const workerSearch: SearchExecutor = (engine, state, options) => {
     if (options.difficulty === "easy") return searchDecision(engine, state, options);
