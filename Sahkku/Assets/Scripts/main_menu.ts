@@ -7,6 +7,8 @@ export default class MainMenu extends Control {
 	optionsPanel!: Control;
 	optionsControls!: Control;
 	evenControl!: CircleButton;
+	difficultyContainer!: Control;
+	difficultyControl!: OptionButton;
 	p1Control!: OptionButton;
 	p2Control!: OptionButton;
 	kingControl!: OptionButton;
@@ -20,6 +22,8 @@ export default class MainMenu extends Control {
 		this.musicToggle = this.get_node("%MusicToggle") as CircleButton;
 		this.optionsPanel = this.get_node("%OptionsPanel") as Control;
 		this.optionsControls = this.get_node("%OptionsControls") as Control;
+		this.difficultyContainer = this.optionsControls.get_node("DifficultyContainer") as Control;
+		this.difficultyControl = this.optionsControls.get_node("DifficultyControl") as OptionButton;
 		this.evenControl = this.optionsControls.get_node("EvenControl") as CircleButton;
 		this.p1Control = this.optionsControls.get_node("P1Control") as OptionButton;
 		this.p2Control = this.optionsControls.get_node("P2Control") as OptionButton;
@@ -35,6 +39,7 @@ export default class MainMenu extends Control {
 
 		this.soundToggle.button_pressed = Settings.instance.enableSound;
 		this.musicToggle.button_pressed = Settings.instance.enableMusic;
+		this.difficultyControl.selected = this.difficultyControl.get_item_index(Settings.instance.difficulty);
 		this.evenControl.button_pressed = Settings.instance.evenOdds;
 		this.p1Control.selected = Settings.instance.p1Model;
 		this.p2Control.selected = Settings.instance.p2Model;
@@ -71,6 +76,10 @@ export default class MainMenu extends Control {
 	}
 
 	_open_options(): void {
+		const is_solo = Settings.instance.mode == Mode.Solo;
+		this.difficultyContainer.visible = is_solo;
+		this.difficultyControl.visible = is_solo;
+
 		this.mainMenuPanel.visible = false;
 		this.optionsPanel.visible = true;
 	}
@@ -95,6 +104,9 @@ export default class MainMenu extends Control {
 	}
 
 	_on_play_button_pressed(): void {
+		if (Settings.instance.mode == Mode.Solo) {
+			Settings.instance.difficulty = this.difficultyControl.get_selected_id();
+		}
 		Settings.instance.evenOdds = this.evenControl.button_pressed;
 		Settings.instance.p1Model = this.p1Control.selected;
 		Settings.instance.p2Model = this.p2Control.selected;

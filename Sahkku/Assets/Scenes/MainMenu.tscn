@@ -189,6 +189,24 @@ outline_pressed_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
 button_scale = 0.5
 keep_size = false
 
+[node name="DifficultyContainer" type="HBoxContainer" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=1025334457]
+layout_mode = 2
+alignment = 2
+
+[node name="DifficultyLabel" type="Label" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls/DifficultyContainer" unique_id=1806937240]
+layout_mode = 2
+text = "OPTIONS_DIFFICULTY"
+
+[node name="DifficultyControl" type="OptionButton" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=1774127442]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "OPTIONS_EASY"
+popup/item_0/id = 1
+popup/item_1/text = "OPTIONS_MEDIUM"
+popup/item_1/id = 2
+popup/item_2/text = "OPTIONS_HARD"
+popup/item_2/id = 3
+
 [node name="P1Container" type="HBoxContainer" parent="Panels/OptionsPanel/OptionsVBox/OptionsControls" unique_id=687629912]
 layout_mode = 2
 alignment = 2

@@ -13,6 +13,11 @@ OPTIONS_P2,Men,Miehet,Ommai,Menn
 OPTIONS_KING,King,Kuningas,Gonagas,Konge
 OPTIONS_WOOD,Wood,Puu,Muorra,Tre
 OPTIONS_STONE,Stone,Kivi,Geađgi,Stein
+OPTIONS_DIFFICULTY,Difficulty,Vaikeustaso,Váttisvuođadássi,Vanskelighetsgrad
+OPTIONS_EASY,Easy,Helppo,Álki,Lett
+OPTIONS_MEDIUM,Medium,Keskivaikea,Gaskamearálaš,Middels
+OPTIONS_HARD,Hard,Vaikea,Váttis,Vanskelig
+OPTIONS_RANDOM,Random,Satunnainen,Soaittáhagas,Tilfeldig
 BUTTON_PLAY,Play,Pelaa,Speala,Spill
 BUTTON_BACK,Back,Takaisin,Ruovttoluotta,Tilbake
 BUTTON_ROLL,Roll,Heitä,Bircut,Kast
